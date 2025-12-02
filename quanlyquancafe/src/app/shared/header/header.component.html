@@ -1,0 +1,74 @@
+<header class="header">
+  <div class="logo">
+    <a class="nav-link" routerLink="/home" routerLinkActive="active">
+      COFFEE HOUSE <span class="est">EST. 2000</span>
+    </a>
+  </div>
+
+  <nav class="nav">
+    <a class="nav-link" routerLink="/home" routerLinkActive="active"
+      >Trang Chủ</a
+    >
+    <a class="nav-link" routerLink="/about" routerLinkActive="active"
+      >Giới thiệu</a
+    >
+    <a class="nav-link" routerLink="/menu" routerLinkActive="active">Menu</a>
+    <a class="nav-link" routerLink="/reservation" routerLinkActive="active"
+      >Đặt bàn</a
+    >
+  </nav>
+
+  <div class="actions">
+    <ng-container *ngIf="!isLoggedIn; else loggedInBlock">
+      <a routerLink="/login" class="btn-login">Đăng nhập</a>
+      <a routerLink="/register" class="btn-login">Đăng ký</a>
+    </ng-container>
+
+    <ng-template #loggedInBlock>
+      <div class="dropdown">
+        <button class="user-button" (click)="toggleDropdown()">
+          <i class="fas fa-hand-peace"></i> Chào, {{ loggedInUsername }}!
+          <i class="fas fa-caret-down"></i>
+        </button>
+        <div class="dropdown-menu" [class.show]="dropdownOpen">
+          <ng-container *ngIf="userRole === 'customer'">
+            <a routerLink="/change-password" (click)="closeDropdown()"
+              >Đổi mật khẩu</a
+            >
+            <a routerLink="/user-order" (click)="closeDropdown()"
+              >Đơn hàng của bạn</a
+            >
+          </ng-container>
+          <ng-container *ngIf="userRole === 'admin' || userRole === 'staff'">
+            <a
+              *ngIf="isInDashboard"
+              routerLink="/home"
+              (click)="closeDropdown()"
+              >Trang người dùng</a
+            >
+            <a
+              *ngIf="!isInDashboard"
+              routerLink="/admin"
+              (click)="closeDropdown()"
+              >Trang quản trị</a
+            >
+          </ng-container>
+
+          <a (click)="logout()">Đăng xuất</a>
+        </div>
+      </div>
+    </ng-template>
+
+    <div class="cart-icon-wrapper" (click)="toggleCart()">
+      <i class="fas fa-shopping-cart cart-icon"></i>
+      <span class="badge" *ngIf="itemCount > 0">{{ itemCount }}</span>
+    </div>
+  </div>
+</header>
+
+<div *ngIf="isCartOpen" class="cart-container">
+  <div class="cart-overlay" (click)="closeCart()"></div>
+  <div class="cart-panel">
+    <app-cart (close)="closeCart()"></app-cart>
+  </div>
+</div>

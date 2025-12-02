@@ -1,0 +1,205 @@
+/* Container form nằm giữa màn hình */
+.form-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 25px 30px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Tiêu đề form */
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* Nhóm từng phần của form */
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Label */
+label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #444;
+}
+
+/* Input, select, textarea */
+input[type="text"],
+input[type="checkbox"],
+select,
+textarea {
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1.5px solid #ccc;
+  border-radius: 5px;
+  transition: border-color 0.3s ease;
+  font-family: inherit;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 6px #4a90e2aa;
+}
+
+/* Checkbox label đặc biệt */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Danh sách kết quả tìm kiếm sản phẩm */
+.search-results {
+  list-style: none;
+  margin-top: 6px;
+  padding-left: 0;
+  max-height: 160px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background: #fafafa;
+}
+
+.search-results li {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.2s;
+}
+
+.search-results li:last-child {
+  border-bottom: none;
+}
+
+.search-results li:hover,
+.search-results li:focus {
+  background-color: #e6f0ff;
+  outline: none;
+}
+
+/* Bảng sản phẩm đã chọn */
+.product-list table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.product-list th,
+.product-list td {
+  border: 1px solid #ddd;
+  padding: 8px 10px;
+  text-align: center;
+  font-size: 14px;
+  color: #333;
+}
+
+.product-list th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+/* Nút +, - trong bảng */
+.product-list button {
+  background-color: #4a90e2;
+  border: none;
+  color: white;
+  padding: 4px 10px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 0 4px;
+  transition: background-color 0.3s;
+}
+
+.product-list button:hover {
+  background-color: #357abd;
+}
+
+/* Nút xóa */
+.product-list button:last-child {
+  background-color: #e94e4e;
+}
+
+.product-list button:last-child:hover {
+  background-color: #b73333;
+}
+
+/* Tổng tiền */
+.form-group h4 {
+  color: #2a2a2a;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Các nút tạo đơn và hủy */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.actions button {
+  min-width: 130px;
+  padding: 10px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.submit-btn:hover {
+  background-color: #218838;
+}
+
+.cancel-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background-color: #b02a37;
+}
+
+/* Thanh phân cách */
+hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 20px 0;
+}
+.qr-section {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  text-align: center;
+
+  img {
+    margin-top: 12px;
+    width: 200px;
+    height: 200px;
+  }
+
+  p {
+    margin: 8px 0;
+  }
+}

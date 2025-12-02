@@ -1,0 +1,211 @@
+<div class="container mt-5" style="max-width: 500px">
+  <h2 class="text-center mb-4">Đăng ký tài khoản</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="register()" novalidate>
+    <div class="form-group">
+      <label for="username" class="form-label">Tên đăng nhập</label>
+      <input
+        id="username"
+        type="text"
+        class="form-control"
+        formControlName="username"
+        [class.is-invalid]="
+          registerForm.get('username')?.invalid &&
+          (registerForm.get('username')?.touched ||
+            registerForm.get('username')?.dirty)
+        "
+      />
+      <div
+        class="invalid-feedback"
+        *ngIf="
+          (registerForm.get('username')?.touched ||
+            registerForm.get('username')?.dirty) &&
+          registerForm.get('username')?.hasError('required')
+        "
+      >
+        Tên đăng nhập là bắt buộc.
+      </div>
+      <div
+        class="invalid-feedback"
+        *ngIf="
+          (registerForm.get('username')?.touched ||
+            registerForm.get('username')?.dirty) &&
+          registerForm.get('username')?.hasError('minlength')
+        "
+      >
+        Tên đăng nhập phải có ít nhất 3 ký tự.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password" class="form-label">Mật khẩu</label>
+      <div class="input-group">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          id="password"
+          class="form-control"
+          formControlName="password"
+          [class.is-invalid]="
+            (registerForm.get('password')?.touched ||
+              registerForm.get('password')?.dirty) &&
+            registerForm.get('password')?.invalid
+          "
+        />
+        <span
+          class="input-group-text"
+          style="cursor: pointer"
+          (click)="showPassword = !showPassword"
+        >
+          <i
+            class="far"
+            [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"
+          ></i>
+        </span>
+      </div>
+      <div
+        class="invalid-feedback"
+        *ngIf="
+          (registerForm.get('password')?.touched ||
+            registerForm.get('password')?.dirty) &&
+          registerForm.get('password')?.hasError('required')
+        "
+      >
+        Mật khẩu là bắt buộc.
+      </div>
+      <div
+        class="invalid-feedback"
+        *ngIf="
+          (registerForm.get('password')?.touched ||
+            registerForm.get('password')?.dirty) &&
+          registerForm.get('password')?.hasError('minlength')
+        "
+      >
+        Mật khẩu phải có ít nhất 6 ký tự.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="confirmPassword" class="form-label">Nhập lại mật khẩu</label>
+      <div class="input-group">
+        <input
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          id="confirmPassword"
+          class="form-control"
+          formControlName="confirmPassword"
+          [class.is-invalid]="
+            (registerForm.get('confirmPassword')?.touched ||
+              registerForm.get('confirmPassword')?.dirty) &&
+            (registerForm.get('confirmPassword')?.invalid ||
+              registerForm.hasError('passwordsMismatch'))
+          "
+        />
+        <span
+          class="input-group-text"
+          style="cursor: pointer"
+          (click)="showConfirmPassword = !showConfirmPassword"
+        >
+          <i
+            class="far"
+            [ngClass]="showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'"
+          ></i>
+        </span>
+      </div>
+      <div
+        class="invalid-feedback"
+        *ngIf="
+          (registerForm.get('confirmPassword')?.touched ||
+            registerForm.get('confirmPassword')?.dirty) &&
+          registerForm.get('confirmPassword')?.hasError('required')
+        "
+      >
+        Vui lòng nhập lại mật khẩu.
+      </div>
+      <div
+        class="invalid-feedback"
+        *ngIf="
+          (registerForm.get('confirmPassword')?.touched ||
+            registerForm.get('confirmPassword')?.dirty) &&
+          registerForm.hasError('passwordsMismatch')
+        "
+      >
+        Mật khẩu nhập lại không khớp.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="fullName" class="form-label">Họ và tên</label>
+      <input
+        id="fullName"
+        type="text"
+        class="form-control"
+        formControlName="fullName"
+        [class.is-invalid]="
+          (registerForm.get('fullName')?.touched ||
+            registerForm.get('fullName')?.dirty) &&
+          registerForm.get('fullName')?.invalid
+        "
+      />
+      <div
+        class="invalid-feedback"
+        *ngIf="
+          (registerForm.get('fullName')?.touched ||
+            registerForm.get('fullName')?.dirty) &&
+          registerForm.get('fullName')?.hasError('required')
+        "
+      >
+        Vui lòng nhập họ và tên.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="phone" class="form-label">Số điện thoại</label>
+      <input
+        id="phone"
+        type="tel"
+        class="form-control"
+        formControlName="phone"
+        [class.is-invalid]="
+          (registerForm.get('phone')?.touched ||
+            registerForm.get('phone')?.dirty) &&
+          registerForm.get('phone')?.invalid
+        "
+      />
+      <div
+        class="invalid-feedback"
+        *ngIf="
+          (registerForm.get('phone')?.touched ||
+            registerForm.get('phone')?.dirty) &&
+          registerForm.get('phone')?.hasError('required')
+        "
+      >
+        Số điện thoại là bắt buộc.
+      </div>
+      <div
+        class="invalid-feedback"
+        *ngIf="
+          (registerForm.get('phone')?.touched ||
+            registerForm.get('phone')?.dirty) &&
+          registerForm.get('phone')?.hasError('pattern')
+        "
+      >
+        Số điện thoại phải có đúng 10 chữ số.
+      </div>
+    </div>
+    <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+      {{ errorMessage }}
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary w-100 mt-3"
+      [disabled]="registerForm.invalid"
+    >
+      Đăng ký
+    </button>
+    <p class="link-inline">
+      Bạn chưa có tài khoản?
+      <a class="btn-link" (click)="router.navigate(['/login'])"
+        >Đăng nhập ngay</a
+      >
+    </p>
+  </form>
+</div>

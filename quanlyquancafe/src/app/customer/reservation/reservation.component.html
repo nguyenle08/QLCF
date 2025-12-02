@@ -1,0 +1,165 @@
+<div class="form-container">
+  <h2 class="form-heading">Đặt bàn</h2>
+
+  <ng-container *ngIf="isLoggedIn; else loginPrompt">
+    <form
+      [formGroup]="reservationForm"
+      (ngSubmit)="onSubmit()"
+      class="reservation-form"
+    >
+      <p><strong>Họ tên:</strong> {{ customerName }}</p>
+      <p><strong>Số điện thoại:</strong> {{ phoneNumber }}</p>
+
+      <div class="form-row">
+        <div class="form-field">
+          <div class="field-header">
+            <label>Ngày</label>
+            <div
+              *ngIf="
+                reservationForm.get('reservationDate')?.invalid &&
+                reservationForm.get('reservationDate')?.touched
+              "
+              class="error"
+            >
+              Vui lòng chọn ngày hợp lệ
+            </div>
+          </div>
+          <input
+            type="date"
+            formControlName="reservationDate"
+            [min]="minDate"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <div class="field-header">
+            <label>Giờ</label>
+            <div
+              *ngIf="
+                reservationForm.get('reservationTime')?.invalid &&
+                reservationForm.get('reservationTime')?.touched
+              "
+              class="error"
+            >
+              Vui lòng chọn giờ từ 6:00 sáng đến 10:00 tối
+            </div>
+          </div>
+          <input
+            formControlName="reservationTime"
+            type="time"
+            min="06:00"
+            max="22:00"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <div class="field-header">
+            <label>Số người:</label>
+            <div
+              *ngIf="
+                reservationForm.get('guest')?.invalid &&
+                reservationForm.get('guest')?.touched
+              "
+              class="error"
+            >
+              Số người phải ít nhất là 1
+            </div>
+          </div>
+          <input formControlName="guest" type="number" min="1" required />
+        </div>
+
+        <div class="form-field">
+          <div class="field-header">
+            <label>Số bàn:</label>
+            <div
+              *ngIf="
+                reservationForm.get('tableId')?.invalid &&
+                reservationForm.get('tableId')?.touched
+              "
+              class="error"
+            >
+              Vui lòng chọn bàn
+            </div>
+          </div>
+          <select formControlName="tableId" required>
+            <option value="">-- Chọn bàn --</option>
+            <option *ngFor="let table of tables" [value]="table.tableId">
+              Bàn {{ table.tableId }} ({{ table.capacity }} người)
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field textarea-field">
+        <div class="field-header">
+          <label>Ghi chú (không bắt buộc):</label>
+        </div>
+        <textarea
+          formControlName="notes"
+          rows="3"
+          placeholder="Ghi chú thêm về yêu cầu đặt bàn..."
+        ></textarea>
+      </div>
+
+      <div class="booking-info">
+        <p><strong>Lưu ý:</strong></p>
+        <ul>
+          <li>Thời gian phục vụ: 6:00 sáng - 10:00 tối</li>
+          <li>Chỉ có thể đặt bàn từ ngày hôm nay trở đi</li>
+          <li>Vui lòng đến đúng giờ đã đặt</li>
+        </ul>
+      </div>
+      <button
+        type="submit"
+        class="reservation-button"
+        [disabled]="reservationForm.invalid"
+      >
+        Đặt bàn
+      </button>
+    </form>
+
+    <hr />
+
+    <div
+      *ngIf="myReservations && myReservations.length > 0; else noReservations"
+      class="reservation-history"
+    >
+      <h3>Lịch sử đặt bàn gần đây</h3>
+      <ul>
+        <li *ngFor="let r of myReservations" class="reservation-item">
+          <div class="reservation-details">
+            <span
+              ><strong>Ngày:</strong>
+              {{
+                r.reservationDate && (r.reservationDate | date : "dd/MM/yyyy")
+              }}
+            </span>
+            <span><strong>Giờ:</strong> {{ r.reservationTime }}</span>
+            <span><strong>Số người:</strong> {{ r.guest }}</span>
+            <span><strong>Bàn số:</strong> {{ r.tableId }}</span>
+            <span class="status" [ngClass]="getStatusClass(r.status!)">
+              {{ getStatusText(r.status!) }}
+            </span>
+          </div>
+          <button
+            *ngIf="r.status === 'pending'"
+            (click)="cancelReservation(r.reservationId!)"
+            class="cancel-button"
+          >
+            Hủy đặt bàn
+          </button>
+        </li>
+      </ul>
+    </div>
+    <ng-template #noReservations>
+      <p>Chưa có đơn đặt bàn nào.</p>
+    </ng-template>
+  </ng-container>
+
+  <ng-template #loginPrompt>
+    <div class="login-reminder">
+      <p>Vui lòng <a [routerLink]="['/login']">đăng nhập</a> để đặt bàn.</p>
+    </div>
+  </ng-template>
+</div>

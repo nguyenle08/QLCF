@@ -1,0 +1,122 @@
+<div class="container">
+  <h2 class="title">Quản lý đặt bàn</h2>
+
+  <div class="filter-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="Tìm theo tên khách/SĐT..."
+      class="search-input"
+    />
+
+    <select [(ngModel)]="filterStatus" class="filter-select">
+      <option value="">Tất cả trạng thái</option>
+      <option value="pending">Chờ xác nhận</option>
+      <option value="confirmed">Đã xác nhận</option>
+    </select>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <i class="fas fa-exclamation-triangle"></i> {{ errorMessage }}
+  </div>
+
+  <table
+    *ngIf="!errorMessage && reservations.length > 0"
+    class="reservation-table"
+  >
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Khách hàng</th>
+        <th>SĐT</th>
+        <th>Ngày</th>
+        <th>Giờ</th>
+        <th>Số người</th>
+        <th>Bàn</th>
+        <th>Ghi chú</th>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="
+          let r of filteredReservations
+            | paginate : { itemsPerPage: 10, currentPage: page }
+        "
+      >
+        <td>{{ r.reservationId }}</td>
+        <td>{{ r.customerName }}</td>
+        <td>{{ r.phoneNumber }}</td>
+        <td>{{ r.reservationDate | date : "dd/MM/yyyy" }}</td>
+        <td>{{ r.reservationTime }}</td>
+        <td>{{ r.guest }}</td>
+        <td>{{ r.tableId || "N/A" }}</td>
+        <td>{{ r.notes || "-" }}</td>
+        <td>
+          <span
+            [ngClass]="{
+              'status-pending': r.status?.toLowerCase() === 'pending',
+              'status-confirmed': r.status?.toLowerCase() === 'confirmed',
+              'status-cancelled': r.status?.toLowerCase() === 'cancelled'
+            }"
+          >
+            <i
+              class="fas"
+              [ngClass]="{
+                'fa-hourglass-half': r.status?.toLowerCase() === 'pending',
+                'fa-check-circle': r.status?.toLowerCase() === 'confirmed',
+                'fa-times-circle': r.status?.toLowerCase() === 'cancelled'
+              }"
+            ></i>
+            {{
+              r.status?.toLowerCase() === "pending"
+                ? "Chờ xác nhận"
+                : r.status?.toLowerCase() === "confirmed"
+                ? "Đã xác nhận"
+                : r.status?.toLowerCase() === "cancelled"
+                ? "Đã hủy"
+                : r.status
+            }}
+          </span>
+        </td>
+        <td>
+          <button
+            *ngIf="isStaffOrAdmin && r.status?.toLowerCase() === 'pending'"
+            (click)="confirmReservation(r.reservationId!)"
+            [disabled]="processingReservations[r.reservationId!]"
+            class="action-btn confirm-btn"
+            [attr.aria-label]="'Xác nhận đặt bàn' + r.reservationId"
+          >
+            <i class="fas fa-check"></i> Xác nhận
+          </button>
+
+          <button
+            *ngIf="isStaffOrAdmin && r.status?.toLowerCase() === 'pending'"
+            (click)="deleteReservation(r.reservationId!)"
+            [disabled]="processingReservations[r.reservationId!]"
+            class="action-btn cancel-btn"
+            [attr.aria-label]="'Hủy đặt bàn ' + r.reservationId"
+          >
+            <i class="fas fa-times"></i> Hủy
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <pagination-controls
+    *ngIf="!showForm && filteredReservations.length > 10"
+    (pageChange)="page = $event"
+  ></pagination-controls>
+
+  <div *ngIf="!errorMessage && reservations.length === 0" class="no-data">
+    <i class="fas fa-info-circle"></i> Hiện chưa có đơn đặt bàn nào.
+  </div>
+
+  <div class="button-container">
+    <button (click)="goBack()" class="form-button back-link">
+      <i class="fas fa-arrow-left"></i> Quay lại
+    </button>
+  </div>
+</div>

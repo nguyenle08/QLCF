@@ -1,0 +1,126 @@
+<div class="body">
+  <h2 *ngIf="!showForm">Danh sách tất cả đơn hàng</h2>
+
+  <div class="order-toolbar">
+    <div class="left-group" *ngIf="!showForm">
+      <input
+        type="text"
+        placeholder="Tìm kiếm đơn hàng..."
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()"
+      />
+      <select [(ngModel)]="selectedStatus" (change)="applyFilters()">
+        <option value="">Tất cả trạng thái</option>
+        <option *ngFor="let s of statuses" [value]="s.value">
+          {{ s.label }}
+        </option>
+      </select>
+    </div>
+
+    <div class="create-order-container">
+      <button *ngIf="!showForm" (click)="showForm = true">
+        <i class="fas fa-plus-circle"></i> Tạo đơn hàng
+      </button>
+      <button *ngIf="showForm" (click)="showForm = false">
+        <i class="fas fa-arrow-left"></i> Quay lại danh sách
+      </button>
+    </div>
+  </div>
+
+  <app-admin-create-order
+    *ngIf="showForm"
+    (closeForm)="showForm = false"
+  ></app-admin-create-order>
+
+  <div class="order-list" *ngIf="!showForm">
+    <table>
+      <thead>
+        <tr>
+          <th>Mã đơn</th>
+          <th>Ngày đặt</th>
+          <th>Phương thức</th>
+          <th>Trạng thái</th>
+          <th>Thanh toán</th>
+          <th>Tổng tiền</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="
+            let order of filteredOrders
+              | paginate : { itemsPerPage: 10, currentPage: page }
+          "
+        >
+          <td>
+            <strong>{{ order.orderId }}</strong>
+          </td>
+          <td>{{ order.orderDate | date : "dd/MM/yyyy HH:mm" }}</td>
+          <td>
+            {{ order.paymentMethod === "bank" ? "Chuyển khoản" : "Tiền mặt" }}
+          </td>
+          <td>
+            <select
+              [ngModel]="order.status"
+              (change)="onStatusChange(order, $event)"
+              [ngClass]="getStatusClass(order.status)"
+            >
+              <option *ngFor="let s of statuses" [value]="s.value">
+                {{ s.label }}
+              </option>
+            </select>
+          </td>
+          <td>
+            <i
+              class="fas"
+              [ngClass]="
+                order.isPaid
+                  ? 'fa-check-circle text-success'
+                  : 'fa-times-circle text-danger'
+              "
+            ></i>
+            {{ order.isPaid ? "Xong" : "Chưa" }}
+          </td>
+          <td>
+            <strong>{{ calculateTotal(order) | currency : "VND" }}</strong>
+          </td>
+          <td class="action-buttons">
+            <button (click)="viewOrder(order.orderId)">
+              <i class="fas fa-eye text-view"></i>
+            </button>
+            <button
+              [disabled]="
+                order.status === 'Cancelled' || order.status === 'Pending'
+              "
+              [title]="
+                order.status === 'Cancelled'
+                  ? 'Đơn đã hủy, không thể in hóa đơn'
+                  : order.status === 'Pending'
+                  ? 'Đơn đang chờ xác nhận, chưa thể in hóa đơn'
+                  : 'In hóa đơn'
+              "
+              (click)="printSelectedInvoice(order.orderId!)"
+            >
+              <i class="fas fa-print text-print"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <app-order-detail
+    *ngIf="selectedOrder"
+    [order]="selectedOrder"
+    (close)="closeDetail()"
+  ></app-order-detail>
+
+  <div id="invoice" *ngIf="orderToPrint">
+    <app-bill [order]="orderToPrint"></app-bill>
+  </div>
+
+  <pagination-controls
+    *ngIf="!showForm"
+    (pageChange)="page = $event"
+  ></pagination-controls>
+</div>

@@ -1,0 +1,70 @@
+<div class="cart-drawer">
+  <div class="cart-header">
+    <h2>Giỏ hàng</h2>
+    <button class="close-btn" (click)="close.emit()" aria-label="Đóng giỏ hàng">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <ng-container *ngIf="cartItems$ | async as cartItems">
+    <div *ngIf="cartItems.length > 0; else emptyCart" class="cart-body">
+      <div
+        *ngFor="let item of cartItems; trackBy: trackByProductId"
+        class="cart-item"
+      >
+        <img
+          [src]="'https://localhost:7132/images/' + item.product.imageUrl"
+          alt="{{ item.product.productName }}"
+          class="item-image"
+        />
+        <div class="item-info">
+          <div class="item-name">{{ item.product.productName }}</div>
+          <div class="item-details">
+            <span class="item-price">{{
+              item.product.price | currency : "VND"
+            }}</span>
+            <div class="item-quantity">
+              <button (click)="updateQuantity(item, -1)">
+                <i class="fas fa-minus"></i>
+              </button>
+
+              <input
+                type="number"
+                [ngModel]="item.quantity"
+                (ngModelChange)="updateQuantity(item, $event, true)"
+                [min]="1"
+                [max]="99"
+              />
+
+              <button (click)="updateQuantity(item, 1)">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <button class="delete-btn" (click)="confirmRemove(item)">
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+
+      <div class="cart-footer">
+        <div class="total-line">
+          <span class="total-label">Tổng tiền</span>
+          <span class="total-amount">{{ total | currency : "VND" }}</span>
+        </div>
+        <button class="checkout-btn" (click)="goToPayment()">Thanh toán</button>
+        <button class="clear-btn" (click)="clearCart()">Xoá tất cả</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #emptyCart>
+    <div class="empty-cart">
+      <img src="assets/img/giohangtrong.jpg" alt="Empty" />
+      <p>Không có sản phẩm nào trong giỏ hàng của bạn.</p>
+      <button (click)="continueShopping()">
+        <i class="fas fa-arrow-left"></i> Tiếp tục mua sắm
+      </button>
+    </div>
+  </ng-template>
+</div>

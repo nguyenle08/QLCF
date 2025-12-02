@@ -1,0 +1,426 @@
+.checkout-wrapper {
+  max-width: 960px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.checkout-wrapper .title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+}
+.checkout-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  max-width: 1000px;
+  margin: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  flex-wrap: nowrap;
+  font-family: Arial, sans-serif;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.left-column,
+.right-column {
+  flex: 1;
+  min-width: 300px;
+}
+
+h2.title {
+  text-align: center;
+  color: #0095d9;
+  margin-bottom: 20px;
+}
+.order-summary,
+.customer-info,
+.payment-method {
+  background-color: #fafafa;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.order-summary {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+
+  h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .product-list {
+    margin-bottom: 15px;
+  }
+
+  .product-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+}
+
+.customer-info {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+
+  h3 {
+    align-items: center;
+    justify-content: space-between;
+    font-size: 18px;
+
+    .login-link {
+      font-size: 14px;
+      color: #0095d9;
+      cursor: pointer;
+    }
+  }
+
+  .form-group {
+    margin-top: 15px;
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+  }
+}
+/* Style phần chọn bàn (select) */
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #2c3e50;
+  font-size: 14px;
+  user-select: none;
+}
+
+#tableSelect {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: #333;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  appearance: none; /* Ẩn mũi tên mặc định */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2210%22%20height%3D%227%22%20viewBox%3D%220%200%2010%207%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M0%200l5%207%205-7H0z%22%20fill%3D%22%23666%22/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 10px 7px;
+}
+
+#tableSelect:focus {
+  border-color: #0095d9;
+  box-shadow: 0 0 5px rgba(0, 149, 217, 0.5);
+  outline: none;
+}
+
+/* Disabled option màu xám, dễ nhận biết */
+#tableSelect option:disabled {
+  color: #999;
+  font-style: italic;
+}
+
+/* Nếu bạn muốn option bàn đã đặt trước nổi bật */
+#tableSelect option[selected] {
+  font-weight: 700;
+  color: #0074d9;
+}
+
+.payment-method {
+  background: #f6f6f6;
+  padding: 20px;
+  border-radius: 8px;
+
+  h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+  }
+
+  .payment-option {
+    margin-bottom: 10px;
+
+    label {
+      font-weight: bold;
+      margin-left: 5px;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #666;
+      margin-left: 25px;
+    }
+  }
+
+  .qr-code-box {
+    text-align: center;
+    margin-top: 10px;
+
+    img {
+      max-width: 200px;
+      margin: 10px 0;
+    }
+
+    .qr-note {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #444;
+    }
+  }
+
+  .actions {
+    margin-top: 20px;
+
+    .submit-btn,
+    .print-btn {
+      width: 100%;
+      background: #0074d9;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 10px;
+
+      &:hover {
+        background: #005fa3;
+      }
+    }
+  }
+
+  .back-link {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    color: #007bff;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+.checkout-success-box {
+  text-align: center;
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #f9fdf9;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.checkout-success-box h2 {
+  color: #28a745;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.checkout-success-box p {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+
+.qr-image {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border: 1px solid #ccc;
+  margin: 1rem auto;
+  display: block;
+}
+
+.note {
+  font-style: italic;
+  color: #555;
+}
+
+.btn-view {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-view:hover {
+  background: #218838;
+}
+
+/* invoice-print.css - chỉ dành cho phần in hóa đơn */
+
+#invoice {
+  display: none; /* ẩn mặc định */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #333;
+  background: #fff;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+}
+
+#invoice h2 {
+  text-align: center;
+  font-weight: bold;
+  color: #004a99;
+  margin-bottom: 25px;
+  font-size: 24px;
+}
+
+#invoice p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+#invoice hr {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 15px 0;
+}
+
+#invoice table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  box-sizing: border-box;
+}
+
+#invoice table th,
+#invoice table td {
+  border: 1px solid #ccc;
+  padding: 10px 8px;
+  font-size: 14px;
+  text-align: left;
+}
+
+#invoice table th {
+  background-color: #f0f0f0;
+  font-weight: 600;
+}
+
+#invoice table td:nth-child(2),
+#invoice table td:nth-child(3),
+#invoice table td:nth-child(4) {
+  text-align: right;
+}
+
+#invoice p.strong {
+  font-weight: bold;
+}
+
+#invoice p.thank-you {
+  text-align: center;
+  font-style: italic;
+  font-size: 13px;
+  margin-top: 30px;
+  color: #666;
+}
+
+/* Ẩn toàn bộ trang khi in, chỉ hiện phần hóa đơn */
+@media print {
+  body * {
+    display: none !important;
+  }
+
+  #invoice,
+  #invoice * {
+    visibility: visible !important;
+  }
+
+  #invoice {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    background: white !important;
+    padding: 20px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    font-size: 14px;
+  }
+
+  /* 3. Ẩn link điều hướng, nút đặt hàng, v.v. */
+  .checkout-container,
+  .checkout-form,
+  .back-link,
+  .actions {
+    display: none !important;
+  }
+}
+
+.qr-code-box img {
+  max-width: 200px;
+  height: auto;
+}
+.payment-method .submit-btn,
+.payment-method .print-btn {
+  width: 100%;
+  background: #0074d9;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.payment-method .submit-btn:hover,
+.payment-method .print-btn:hover {
+  background: #005fa3;
+  transform: scale(1.02);
+  box-shadow: 0 4px 10px rgba(0, 116, 217, 0.3);
+}
+.print-btn {
+  background: #2ecc71;
+
+  &:hover {
+    background: #27ae60;
+    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3);
+  }
+}

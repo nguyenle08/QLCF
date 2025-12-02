@@ -1,0 +1,71 @@
+<div *ngIf="order" class="detail-popup">
+  <h3>
+    <i class="fas fa-receipt"></i> Đơn hàng:
+    <span>{{ order.orderId }}</span>
+  </h3>
+
+  <div class="order-info">
+    <p>
+      <i class="fas fa-calendar-alt"></i>
+      <strong>Ngày đặt:</strong>
+      {{ order.orderDate | date : "dd/MM/yyyy HH:mm" }}
+    </p>
+    <p *ngIf="order.customerName">
+      <i class="fas fa-user"></i>
+      <strong>Khách hàng:</strong> {{ order.customerName }}
+    </p>
+    <p *ngIf="order.customerPhone">
+      <i class="fas fa-phone"></i>
+      <strong>SĐT:</strong> {{ order.customerPhone }}
+    </p>
+
+    <p *ngIf="order.table">
+      <i class="fas fa-chair"></i>
+      <strong>Số bàn:</strong> {{ order.table.tableName }}
+    </p>
+    <p>
+      <i class="fas fa-credit-card"></i>
+      <strong>Phương thức thanh toán:</strong>
+      {{ order.paymentMethod || "Không có" }}
+    </p>
+    <p>
+      <i class="fas fa-sticky-note"></i>
+      <strong>Ghi chú:</strong> {{ order.note || "Không có" }}
+    </p>
+  </div>
+
+  <div class="order-items">
+    <h4><i class="fas fa-utensils"></i> Danh sách món</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Món</th>
+          <th>SL</th>
+          <th>Đơn giá</th>
+          <th>Thành tiền</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let detail of order.orderDetails">
+          <td>{{ getProductName(detail.productId) }}</td>
+          <td>{{ detail.quantity }}</td>
+          <td>{{ detail.price | currency : "VND" }}</td>
+          <td>{{ detail.price * detail.quantity | currency : "VND" }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="order-total">
+    <p>
+      <strong>Tổng tiền:</strong>
+      {{ calculateTotal(order) | currency : "VND" }}
+    </p>
+  </div>
+
+  <div class="action-bar">
+    <button class="btn-close" (click)="close.emit()">
+      <i class="fas fa-times-circle"></i> Đóng
+    </button>
+  </div>
+</div>

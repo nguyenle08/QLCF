@@ -1,0 +1,108 @@
+/* Container đồng nhất */
+.container {
+  width: 400px;
+  margin: 40px auto;
+  padding: 30px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+}
+
+/* Tiêu đề */
+h2 {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+/* Nhóm form */
+.form-group {
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px; /* Khoảng cách giữa label và input */
+  font-weight: bold;
+  margin-left: 5px;
+}
+
+input {
+  width: 100%;
+  padding: 10px 40px 10px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 40px;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #888;
+  font-size: 1.1rem;
+}
+
+/* Nút submit */
+button[type="submit"] {
+  width: 30%; /* Giảm kích thước nút */
+  margin: 0 auto; /* Căn giữa theo chiều ngang */
+  display: block; /* Đảm bảo margin auto hoạt động */
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+  background-color: #388e3c;
+}
+
+/* Link & lỗi */
+a {
+  color: #007bff;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+a:hover {
+  color: #0056b3;
+}
+
+p.error {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 6px;
+  text-align: left;
+}
+
+/* Nhóm nút */
+.button-group {
+  margin-top: 15px;
+}
+
+/* Link dưới cùng */
+.link-inline {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+}

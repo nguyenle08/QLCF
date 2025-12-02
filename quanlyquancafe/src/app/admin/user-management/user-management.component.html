@@ -1,0 +1,429 @@
+<div class="user-management-container">
+  <h2 *ngIf="showCreateForm">Thêm người dùng mới</h2>
+  <h2 *ngIf="showEditForm">Chỉnh sửa người dùng</h2>
+
+  <div *ngIf="showCreateForm" class="user-form-container">
+    <form #createForm="ngForm" (ngSubmit)="onCreateUser(createForm)">
+      <div class="form-group">
+        <label for="createUserName">Tên đăng nhập *</label>
+        <input
+          id="createUserName"
+          name="userName"
+          [(ngModel)]="user.userName"
+          required
+          minlength="3"
+          #createUserName="ngModel"
+          [disabled]="isSubmitting"
+          class="form-control"
+          placeholder="Nhập tên đăng nhập"
+        />
+        <div
+          *ngIf="
+            createUserName.invalid &&
+            (createUserName.dirty || createUserName.touched)
+          "
+          class="error-message"
+        >
+          <div *ngIf="createUserName.errors?.['required']">
+            Tên đăng nhập là bắt buộc
+          </div>
+          <div *ngIf="createUserName.errors?.['minlength']">
+            Tên đăng nhập phải có ít nhất 3 ký tự
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="createFullName">Họ và tên *</label>
+        <input
+          id="createFullName"
+          name="fullName"
+          [(ngModel)]="user.fullName"
+          required
+          #createFullName="ngModel"
+          [disabled]="isSubmitting"
+          class="form-control"
+          placeholder="Nhập họ và tên"
+        />
+        <div
+          *ngIf="
+            createFullName.invalid &&
+            (createFullName.dirty || createFullName.touched)
+          "
+          class="error-message"
+        >
+          <div *ngIf="createFullName.errors?.['required']">
+            Họ và tên là bắt buộc
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="createPhone">Số điện thoại *</label>
+        <input
+          id="createPhone"
+          name="phone"
+          [(ngModel)]="user.phone"
+          required
+          pattern="[0-9]{10,11}"
+          #createPhone="ngModel"
+          [disabled]="isSubmitting"
+          class="form-control"
+          placeholder="Nhập số điện thoại"
+        />
+        <div
+          *ngIf="
+            createPhone.invalid && (createPhone.dirty || createPhone.touched)
+          "
+          class="error-message"
+        >
+          <div *ngIf="createPhone.errors?.['required']">
+            Số điện thoại là bắt buộc
+          </div>
+          <div *ngIf="createPhone.errors?.['pattern']">
+            Số điện thoại phải có 10-11 chữ số
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="createPassword">Mật khẩu *</label>
+        <input
+          id="createPassword"
+          name="password"
+          type="password"
+          [(ngModel)]="user.password"
+          required
+          minlength="6"
+          #createPassword="ngModel"
+          [disabled]="isSubmitting"
+          class="form-control"
+          placeholder="Nhập mật khẩu"
+        />
+        <div
+          *ngIf="
+            createPassword.invalid &&
+            (createPassword.dirty || createPassword.touched)
+          "
+          class="error-message"
+        >
+          <div *ngIf="createPassword.errors?.['required']">
+            Mật khẩu là bắt buộc
+          </div>
+          <div *ngIf="createPassword.errors?.['minlength']">
+            Mật khẩu phải có ít nhất 6 ký tự
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="createRole">Vai trò *</label>
+        <select
+          id="createRole"
+          name="role"
+          [(ngModel)]="user.role"
+          required
+          #createRole="ngModel"
+          [disabled]="isSubmitting"
+          class="form-control"
+        >
+          <option value="" disabled>Chọn vai trò</option>
+          <option *ngFor="let option of roleOptions" [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select>
+        <div
+          *ngIf="createRole.invalid && (createRole.dirty || createRole.touched)"
+          class="error-message"
+        >
+          <div *ngIf="createRole.errors?.['required']">Vai trò là bắt buộc</div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          [disabled]="isSubmitting || createForm.invalid"
+          class="btn btn-primary"
+        >
+          {{ isSubmitting ? "Đang xử lý..." : "Thêm mới" }}
+        </button>
+        <button
+          type="button"
+          (click)="resetForm(createForm)"
+          [disabled]="isSubmitting"
+          class="btn btn-secondary"
+        >
+          Hủy
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="showEditForm" class="user-form-container">
+    <form #editForm="ngForm" (ngSubmit)="onEditUser(editForm)">
+      <div class="form-group">
+        <label for="editUserName">Tên đăng nhập</label>
+        <input
+          id="editUserName"
+          name="userName"
+          [(ngModel)]="user.userName"
+          [disabled]="true"
+          class="form-control form-control-readonly"
+          readonly
+        />
+        <small class="form-text text-muted"
+          >Tên đăng nhập không thể thay đổi</small
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="editFullName">Họ và tên *</label>
+        <input
+          id="editFullName"
+          name="fullName"
+          [(ngModel)]="user.fullName"
+          required
+          #editFullName="ngModel"
+          [disabled]="isSubmitting"
+          class="form-control"
+          placeholder="Nhập họ và tên"
+        />
+        <div
+          *ngIf="
+            editFullName.invalid && (editFullName.dirty || editFullName.touched)
+          "
+          class="error-message"
+        >
+          <div *ngIf="editFullName.errors?.['required']">
+            Họ và tên là bắt buộc
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="editPhone">Số điện thoại *</label>
+        <input
+          id="editPhone"
+          name="phone"
+          [(ngModel)]="user.phone"
+          required
+          pattern="[0-9]{10,11}"
+          #editPhone="ngModel"
+          [disabled]="isSubmitting"
+          class="form-control"
+          placeholder="Nhập số điện thoại"
+        />
+        <div
+          *ngIf="editPhone.invalid && (editPhone.dirty || editPhone.touched)"
+          class="error-message"
+        >
+          <div *ngIf="editPhone.errors?.['required']">
+            Số điện thoại là bắt buộc
+          </div>
+          <div *ngIf="editPhone.errors?.['pattern']">
+            Số điện thoại phải có 10-11 chữ số
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="editRole">Vai trò *</label>
+        <select
+          id="editRole"
+          name="role"
+          [(ngModel)]="user.role"
+          required
+          #editRole="ngModel"
+          [disabled]="isSubmitting"
+          class="form-control"
+        >
+          <option value="" disabled>Chọn vai trò</option>
+          <option *ngFor="let option of roleOptions" [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select>
+        <div
+          *ngIf="editRole.invalid && (editRole.dirty || editRole.touched)"
+          class="error-message"
+        >
+          <div *ngIf="editRole.errors?.['required']">Vai trò là bắt buộc</div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          [disabled]="isSubmitting || editForm.invalid"
+          class="btn btn-primary"
+        >
+          {{ isSubmitting ? "Đang xử lý..." : "Cập nhật" }}
+        </button>
+        <button
+          type="button"
+          (click)="resetForm(editForm)"
+          [disabled]="isSubmitting"
+          class="btn btn-secondary"
+        >
+          Hủy
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="user-toolbar" *ngIf="!showAnyForm">
+    <div class="left-group">
+      <input
+        type="text"
+        placeholder="Tìm kiếm người dùng..."
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()"
+        class="search-input"
+      />
+    </div>
+
+    <div class="create-user-container">
+      <button (click)="addNewUser()">
+        <i class="fas fa-user-plus"></i> Thêm người dùng
+      </button>
+    </div>
+  </div>
+
+  <div class="table-section" *ngIf="!showAnyForm">
+    <div class="table-header">
+      <h2>Danh sách người dùng</h2>
+    </div>
+
+    <div class="table-container">
+      <table
+        class="users-table"
+        *ngIf="filteredUsers.length > 0; else emptyState"
+      >
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tên đăng nhập</th>
+            <th>Vai trò</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let user of filteredUsers;"
+          >
+            <td>{{ user.userId }}</td>
+            <td class="username-cell">
+              <strong>{{ user.userName }}</strong>
+            </td>
+            <td class="role-cell">
+              <span class="role-badge">
+                {{ getRoleDisplay(user.role) }}
+              </span>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button
+                  class="btn btn-sm btn-outline"
+                  (click)="viewUser(user)"
+                  title="Xem chi tiết"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button
+                  class="btn btn-sm btn-outline"
+                  (click)="editUser(user)"
+                  title="Chỉnh sửa"
+                >
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button
+                  class="btn btn-sm btn-danger"
+                  (click)="deleteUser(user)"
+                  title="Xóa người dùng"
+                >
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <h3>Không tìm thấy người dùng</h3>
+      <p>Không có người dùng nào phù hợp với tiêu chí tìm kiếm của bạn.</p>
+      <button class="btn btn-primary" (click)="addNewUser()">
+        Thêm người dùng đầu tiên
+      </button>
+    </div>
+  </ng-template>
+
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <p>Đang tải dữ liệu...</p>
+  </div>
+
+  <div
+    *ngIf="selectedUserDetail"
+    class="detail-popup"
+    (click)="onPopupClick($event)"
+  >
+    <div class="detail-content-box">
+      <h3>
+        <i class="fas fa-user"></i> Chi tiết người dùng:
+        <span>{{ selectedUserDetail.userName }}</span>
+      </h3>
+
+      <div class="user-detail-content">
+        <div class="user-avatar">
+          <div class="avatar-placeholder">
+            <i class="fas fa-user-circle"></i>
+          </div>
+        </div>
+
+        <div class="user-info">
+          <p>
+            <i class="fas fa-id-card"></i>
+            <strong>ID:</strong> {{ selectedUserDetail.userId }}
+          </p>
+          <p>
+            <i class="fas fa-user"></i>
+            <strong>Tên đăng nhập:</strong> {{ selectedUserDetail.userName }}
+          </p>
+          <p>
+            <i class="fas fa-address-card"></i>
+            <strong>Họ và tên:</strong>
+            {{ selectedUserDetail.fullName || "Chưa cập nhật" }}
+          </p>
+          <p>
+            <i class="fas fa-phone"></i>
+            <strong>Số điện thoại:</strong>
+            {{ selectedUserDetail.phone || "Chưa cập nhật" }}
+          </p>
+          <p>
+            <i class="fas fa-user-tag"></i>
+            <strong>Vai trò:</strong>
+            <span
+              class="role-badge"
+              [ngClass]="getRoleClass(selectedUserDetail.role)"
+            >
+              {{ getRoleDisplay(selectedUserDetail.role) }}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-edit" (click)="editUserFromDetail()">
+          <i class="fas fa-edit"></i> Chỉnh sửa
+        </button>
+        <button class="btn-close" (click)="closeUserDetail()">
+          <i class="fas fa-times-circle"></i> Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

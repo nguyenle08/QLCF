@@ -1,0 +1,45 @@
+/* admin-layout.component.css */
+
+.container {
+  min-height: 100vh;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Đảm bảo admin-content chiếm hết không gian còn lại */
+app-admin-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Đảm bảo dashboard-container chiếm full height */
+app-admin-content .dashboard-container {
+  height: calc(100vh - 70px); /* Trừ đi height của header */
+  display: flex;
+}
+
+/* Reset margin cho body khi cần */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+@media print {
+  .header,
+  .sidebar,
+  .container .main-content,
+  .no-print,
+  .pagination-controls {
+    display: none !important;
+  }
+
+  #invoice {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}

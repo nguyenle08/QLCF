@@ -1,0 +1,51 @@
+<div class="container login-container">
+  <h2>Đăng nhập</h2>
+
+  <form (ngSubmit)="onLogin()">
+    <div class="form-group">
+      <label for="username">Tên đăng nhập</label>
+      <input
+        id="username"
+        type="text"
+        [(ngModel)]="username"
+        name="username"
+        required
+      />
+      <p class="error" *ngIf="usernameError">{{ usernameError }}</p>
+    </div>
+
+    <div class="form-group password-group">
+      <label for="password">Mật khẩu</label>
+      <div class="password-wrapper">
+        <input
+          id="password"
+          [type]="showPassword ? 'text' : 'password'"
+          [(ngModel)]="password"
+          name="password"
+          required
+        />
+        <span class="eye-icon" (click)="togglePassword()">
+          <i [ngClass]="showPassword ? 'fa fa-eye-slash' : 'fa fa-eye'"></i>
+        </span>
+      </div>
+      <p class="error" *ngIf="passwordError">{{ passwordError }}</p>
+    </div>
+
+    <a class="btn-link" (click)="router.navigate(['/forgot-password'])"
+      >Quên mật khẩu</a
+    >
+
+    <div class="button-group">
+      <button type="submit">Đăng nhập</button>
+    </div>
+
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+    <p class="link-inline">
+      Bạn chưa có tài khoản?
+      <a class="btn-link" (click)="router.navigate(['/register'])"
+        >Đăng ký ngay</a
+      >
+    </p>
+  </form>
+</div>

@@ -1,0 +1,130 @@
+/* Phần in hóa đơn */
+#invoice {
+  display: none;
+}
+
+@media print {
+  /* Ẩn mọi thứ không phải hóa đơn */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Hiện chỉ phần hóa đơn */
+  #invoice,
+  #invoice * {
+    visibility: visible !important;
+  }
+
+  /* Layout chính của hóa đơn */
+  #invoice {
+    display: block !important;
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 58mm; /* Hoặc 80mm tùy máy in */
+    padding: 10px;
+    font-size: 11px;
+    color: #000;
+    background: #fff;
+    line-height: 1.4;
+    z-index: 9999 !important;
+  }
+  /* Ẩn footer mặc định in của trình duyệt */
+  @page {
+    margin: 0;
+  }
+  /* Logo */
+  #invoice img {
+    display: block;
+    margin: 0 auto 5px auto;
+    max-width: 80px;
+    height: auto;
+  }
+
+  /* Tiêu đề */
+  #invoice h2 {
+    text-align: center;
+    font-size: 14px;
+    margin: 5px 0;
+  }
+
+  /* Dòng phân cách */
+  #invoice hr {
+    margin: 5px 0;
+    border: none;
+    border-top: 1px dashed #000;
+  }
+
+  /* Bảng sản phẩm */
+  #invoice table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  #invoice th,
+  #invoice td {
+    text-align: left;
+    padding: 2px 0;
+    vertical-align: top;
+  }
+
+  #invoice th:nth-child(2),
+  #invoice td:nth-child(2),
+  #invoice th:nth-child(3),
+  #invoice td:nth-child(3),
+  #invoice th:nth-child(4),
+  #invoice td:nth-child(4) {
+    text-align: right;
+  }
+
+  /* Tổng kết */
+  .invoice-summary {
+    margin-top: 8px;
+    font-size: 11px;
+  }
+
+  .invoice-summary p {
+    margin: 2px 0;
+    text-align: right;
+  }
+
+  /* Lời cảm ơn */
+  .thank-you {
+    text-align: center;
+    margin-top: 10px;
+    font-style: italic;
+    font-size: 12px;
+  }
+
+  /* Ẩn các phần giao diện khác */
+  .detail-popup,
+  .order-toolbar,
+  .create-order-container,
+  .order-list,
+  pagination-controls,
+  router-outlet,
+  button,
+  h2 {
+    display: none !important;
+  }
+}
+/* Tổng tiền - căn phải */
+.invoice-summary {
+  text-align: right;
+  margin-top: 10px;
+  margin-right: 10px;
+}
+
+.invoice-summary p {
+  margin: 4px 0;
+  font-size: 15px;
+}
+.bill-summary {
+  text-align: right;
+  margin-right: 10px;
+}
+.store-info {
+  text-align: center;
+  margin-top: 10px;
+}

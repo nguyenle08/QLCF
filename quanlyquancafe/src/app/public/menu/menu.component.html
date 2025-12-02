@@ -1,0 +1,75 @@
+<div class="menu-container">
+  <h2 class="menu">Thực đơn</h2>
+
+  <div class="category-nav">
+    <button
+      [class.active]="selectedCategory === null"
+      (click)="selectCategory(null)"
+    >
+      Tất cả
+    </button>
+    <button
+      *ngFor="let category of categories"
+      [class.active]="selectedCategory === category.categoryId"
+      (click)="selectCategory(category.categoryId)"
+    >
+      {{ category.categoryName }}
+    </button>
+  </div>
+
+  <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div
+    class="no-products"
+    *ngIf="filteredProducts().length === 0 && !errorMessage"
+  >
+    Chưa có sản phẩm nào.
+  </div>
+
+  <div class="products-grid">
+    <ng-container *ngFor="let category of categories">
+      <ng-container
+        *ngIf="
+          (selectedCategory === null ||
+            selectedCategory === category.categoryId) &&
+          filteredProductsByCategory(category.categoryId).length > 0
+        "
+      >
+        <div class="category-section">
+          <h3 class="name-product">{{ category.categoryName }}</h3>
+
+          <div class="products-row">
+            <div
+              class="product-item"
+              *ngFor="
+                let product of filteredProductsByCategory(category.categoryId)
+              "
+            >
+              <div class="product-image">
+                <img
+                  [src]="'https://localhost:7132/images/' + product.imageUrl"
+                  alt="{{ product.productName }}"
+                  *ngIf="product.imageUrl"
+                />
+              </div>
+              <div class="product-info">
+                <h4>{{ product.productName }}</h4>
+                <p class="price">{{ product.price | number }} đ</p>
+                <div class="button-group">
+                  <button class="add-button" (click)="addToCart(product)">
+                    Thêm vào giỏ hàng
+                  </button>
+                  <button
+                    class="view-button"
+                    [routerLink]="['/product-detail', product.productId]"
+                  >
+                    Xem chi tiết
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+</div>

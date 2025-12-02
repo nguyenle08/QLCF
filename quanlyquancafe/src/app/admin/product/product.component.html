@@ -1,0 +1,236 @@
+<div class="body">
+  <h2 *ngIf="!showForm">Danh sách tất cả sản phẩm</h2>
+
+  <!-- Toolbar sản phẩm -->
+  <div class="product-toolbar">
+    <div class="left-group" *ngIf="!showForm">
+      <input
+        type="text"
+        placeholder="Tìm kiếm sản phẩm..."
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()"
+      />
+    </div>
+
+    <div class="create-product-container">
+      <button *ngIf="!showForm" (click)="showForm = true; resetForm()">
+        <i class="fas fa-plus-circle"></i> Thêm sản phẩm
+      </button>
+      <button *ngIf="showForm" (click)="showForm = false; resetForm()">
+        <i class="fas fa-arrow-left"></i> Quay lại danh sách
+      </button>
+    </div>
+  </div>
+
+  <div class="product-form-container" *ngIf="showForm">
+    <h3>
+      {{ product.productId === 0 ? "Thêm sản phẩm mới" : "Chỉnh sửa sản phẩm" }}
+    </h3>
+
+    <form class="product-form" (ngSubmit)="onSubmit()" #productForm="ngForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tên sản phẩm *</label>
+          <input
+            type="text"
+            [(ngModel)]="product.productName"
+            name="productName"
+            placeholder="Nhập tên sản phẩm"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label>Giá *</label>
+          <input
+            type="number"
+            [(ngModel)]="product.price"
+            name="price"
+            placeholder="Nhập giá"
+            required
+            min="1"
+            step="1000"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Danh mục *</label>
+          <select [(ngModel)]="product.categoryId" name="categoryId" required>
+            <option [value]="0" disabled>-- Chọn danh mục --</option>
+            <option *ngFor="let c of categories" [value]="c.categoryId">
+              {{ c.categoryName }}
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Hình ảnh</label>
+          <div class="image-upload">
+            <input
+              type="file"
+              (change)="onFileSelected($event)"
+              accept="image/*"
+            />
+            <button
+              type="button"
+              (click)="uploadImage()"
+              [disabled]="!selectedFile"
+            >
+              <i class="fas fa-upload"></i> Upload
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Mô tả</label>
+        <textarea
+          [(ngModel)]="product.description"
+          name="description"
+          placeholder="Nhập mô tả sản phẩm"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <div class="image-preview" *ngIf="product.imageUrl">
+        <label>Ảnh hiện tại:</label>
+        <img
+          [src]="'https://localhost:7132/images/' + product.imageUrl"
+          alt="Product Image"
+          width="150"
+        />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-save"></i>
+          {{ product.productId === 0 ? "Thêm sản phẩm" : "Cập nhật" }}
+        </button>
+        <button type="button" class="btn-secondary" (click)="resetForm()">
+          <i class="fas fa-undo"></i> Reset
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="product-list" *ngIf="!showForm">
+    <table>
+      <thead>
+        <tr>
+          <th>Hình ảnh</th>
+          <th>Tên sản phẩm</th>
+          <th>Mô tả</th>
+          <th>Giá</th>
+          <th>Danh mục</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let product of filteredProducts
+              | paginate : { itemsPerPage: 10, currentPage: page }">
+          <td>
+            <img
+              *ngIf="product.imageUrl"
+              [src]="'https://localhost:7132/images/' + product.imageUrl"
+              alt="Product Image"
+              width="60"
+              height="60"
+              style="object-fit: cover; border-radius: 8px"
+            />
+            <span *ngIf="!product.imageUrl" class="no-image">
+              <i class="fas fa-image"></i>
+            </span>
+          </td>
+          <td>
+            <strong>{{ product.productName }}</strong>
+          </td>
+          <td>{{ product.description || "Không có mô tả" }}</td>
+          <td>
+            <strong>{{ product.price | currency : "VND" }}</strong>
+          </td>
+          <td>
+            <span class="category-badge">
+              {{ getCategoryName(product.categoryId || 0) }}
+            </span>
+          </td>
+          <td>
+            <button class="btn-view" (click)="viewProduct(product)">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="btn-edit" (click)="editProduct(product)">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button
+              class="btn-delete"
+              (click)="deleteProduct(product.productId)"
+            >
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <pagination-controls
+    *ngIf="!showForm && filteredProducts.length > 10"
+    (pageChange)="page = $event"
+  ></pagination-controls>
+
+  <div *ngIf="selectedProduct" class="detail-popup">
+    <div class="detail-content-box">
+      <h3>
+        <i class="fas fa-box"></i> Chi tiết sản phẩm:
+        <span>{{ selectedProduct.productName }}</span>
+      </h3>
+
+      <div class="product-detail-content">
+        <div class="product-image">
+          <img
+            *ngIf="selectedProduct.imageUrl"
+            [src]="'https://localhost:7132/images/' + selectedProduct.imageUrl"
+            alt="Product Image"
+            style="max-width: 300px; max-height: 250px; border-radius: 12px"
+          />
+          <div *ngIf="!selectedProduct.imageUrl" class="no-image-large">
+            <i class="fas fa-image"></i>
+            <p>Không có hình ảnh</p>
+          </div>
+        </div>
+
+        <div class="product-info">
+          <p>
+            <i class="fas fa-tag"></i>
+            <strong>Tên sản phẩm:</strong> {{ selectedProduct.productName }}
+          </p>
+          <p>
+            <i class="fas fa-align-left"></i>
+            <strong>Mô tả:</strong>
+            {{ selectedProduct.description || "Không có mô tả" }}
+          </p>
+          <p>
+            <i class="fas fa-dollar-sign"></i>
+            <strong>Giá:</strong>
+            <span class="price-highlight">{{
+              selectedProduct.price | currency : "VND"
+            }}</span>
+          </p>
+          <p>
+            <i class="fas fa-list"></i>
+            <strong>Danh mục:</strong>
+            <span class="category-badge">
+              {{ getCategoryName(selectedProduct.categoryId || 0) }}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-close" (click)="closeDetail()">
+          <i class="fas fa-times-circle"></i> Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

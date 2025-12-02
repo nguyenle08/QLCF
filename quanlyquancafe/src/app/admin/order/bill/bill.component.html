@@ -1,0 +1,81 @@
+<div *ngIf="order" id="invoice">
+  <div style="display: flex; align-items: center; margin-bottom: 5px">
+    <img
+      src="assets/img/logoquan.jpg"
+      alt="Logo quán"
+      width="50"
+      height="50"
+      style="margin: 0 10px 0 20px"
+    />
+    <p style="font-weight: bold; font-size: 20px">Coffee House</p>
+  </div>
+
+  <h3 style="text-align: center; margin: 10px 0">PHIẾU THANH TOÁN</h3>
+
+  <hr />
+  <p><strong>Mã đơn hàng:</strong> {{ order.orderId }}</p>
+  <p>
+    <strong>Ngày đặt:</strong> {{ order.orderDate | date : "dd/MM/yyyy HH:mm" }}
+  </p>
+  <p>
+    <strong>Phương thức thanh toán:</strong>
+    {{
+      order.paymentMethod === "cash"
+        ? "Tiền mặt (COD)"
+        : "Chuyển khoản ngân hàng"
+    }}
+  </p>
+  <p><strong>Khách hàng:</strong> {{ order.customerName }}</p>
+  <p><strong>SĐT:</strong> {{ order.customerPhone }}</p>
+  <p><strong>Ghi chú:</strong> {{ order.note || "Không có" }}</p>
+
+  <hr />
+
+  <table style="width: 100%; border-collapse: collapse">
+    <thead>
+      <tr style="border-bottom: 1px solid #ccc">
+        <th style="text-align: left">Sản phẩm</th>
+        <th style="text-align: center">Số lượng</th>
+        <th style="text-align: right">Đơn giá</th>
+        <th style="text-align: right">Thành tiền</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="let detail of order.orderDetails"
+        style="border-bottom: 1px dotted #ddd"
+      >
+        <td>{{ getProductName(detail.productId) }}</td>
+        <td style="text-align: center">{{ detail.quantity }}</td>
+        <td style="text-align: right">{{ detail.price | currency : "VND" }}</td>
+        <td style="text-align: right">
+          {{ detail.price * detail.quantity | currency : "VND" }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr />
+
+  <div class="bill-summary" style="text-align: right; margin-top: 10px">
+    <p>
+      <strong>Tổng tiền hàng:</strong>
+      {{ calculateTotal(order) | currency : "VND" }}
+    </p>
+    <p><strong>Giảm giá:</strong> 0₫</p>
+    <p>
+      <strong>Tiền thanh toán:</strong>
+      {{ calculateTotal(order) | currency : "VND" }}
+    </p>
+  </div>
+
+  <hr />
+
+  <div class="store-info" style="text-align: center; margin-top: 10px">
+    <p>Địa chỉ: 12 Ngô Mây, Quy Nhơn</p>
+    <p>SĐT: 0348257627</p>
+    <p class="thank-you" style="margin-top: 10px">
+      Cảm ơn quý khách. Hẹn gặp lại!
+    </p>
+  </div>
+</div>

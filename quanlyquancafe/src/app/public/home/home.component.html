@@ -1,0 +1,215 @@
+<div class="container">
+  <section class="slide">
+    <div class="overlay"></div>
+    <div class="slide-content">
+      <h1>COFFEE HOUSE</h1>
+      <h3>Thưởng thức từng giọt cà phê – Thưởng thức từng khoảnh khắc</h3>
+      <p>
+        Cà phê không chỉ là thức uống, mà là nơi bắt đầu của những câu chuyện.
+        Hãy để <strong>" COFFEE HOUSE "</strong> – nơi bạn tìm về sự thư thái và
+        cảm xúc nguyên bản.
+      </p>
+      <div class="slide-buttons">
+        <button class="btn btn-order" [routerLink]="['/reservation']">
+          Đặt bàn ngay
+        </button>
+        <button class="btn btn-menu" [routerLink]="['/menu']">Xem Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-box">
+      <img
+        src="https://img.icons8.com/?size=100&id=9720&format=png"
+        alt="Fast Service"
+      />
+      <h3>Phục vụ nhanh chóng</h3>
+      <p>
+        Từ khi đặt đến lúc phục vụ chưa đến 10 phút – chúng tôi trân trọng thời
+        gian của bạn.
+      </p>
+    </div>
+
+    <div class="feature-box">
+      <img
+        src="https://img.icons8.com/ios-filled/50/star--v1.png"
+        alt="Premium Quality"
+      />
+      <h3>Chất lượng hảo hạng</h3>
+      <p>
+        Chỉ sử dụng nguyên liệu tươi mới, cà phê chọn lọc – hương vị không thể
+        nhầm lẫn.
+      </p>
+    </div>
+
+    <div class="feature-box">
+      <img
+        src="https://img.icons8.com/ios-filled/50/delivery.png"
+        alt="Free Delivery"
+      />
+      <h3>Giao hàng miễn phí</h3>
+      <p>Thưởng thức tại nhà – miễn phí giao hàng với đơn từ 50.000đ.</p>
+    </div>
+  </section>
+
+  <div class="menu">
+    <h1 class="menu-title">BẠN MUỐN ĂN GÌ?</h1>
+
+    <!-- Navigation tabs cho danh mục -->
+    <div class="category-nav">
+      <button
+        *ngFor="let category of categories"
+        [class.active]="selectedCategory === category.categoryId"
+        (click)="selectCategory(category.categoryId)"
+        class="category-btn"
+      >
+        {{ category.categoryName }}
+      </button>
+    </div>
+
+    <!-- Hiển thị 4 sản phẩm của danh mục được chọn -->
+    <div class="selected-category-section">
+      <div class="category-header">
+        <h2 class="category-title">{{ getCategoryName(selectedCategory) }}</h2>
+        <button
+          class="view-all-btn"
+          [routerLink]="['/menu']"
+          [queryParams]="{ category: selectedCategory }"
+        >
+          Xem tất cả
+        </button>
+      </div>
+
+      <div class="menu-container">
+        <div
+          class="menu-item"
+          *ngFor="let product of getProductsByCategory(selectedCategory)"
+        >
+          <div class="menu-image-container">
+            <img
+              [src]="'https://localhost:7132/images/' + product.imageUrl"
+              [alt]="product.productName"
+              class="menu-image"
+              *ngIf="product.imageUrl"
+            />
+          </div>
+          <div class="menu-details">
+            <h3>{{ product.productName }}</h3>
+            <p class="price">{{ product.price | number }} đ</p>
+            <p class="description" *ngIf="product.description">
+              {{ product.description }}
+            </p>
+            <div class="button-group">
+              <button class="add-to-cart" (click)="addToCart(product)">
+                Đặt món
+              </button>
+              <button
+                class="view-detail-btn"
+                [routerLink]="['/product-detail', product.productId]"
+              >
+                Xem chi tiết
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thông báo nếu không có sản phẩm -->
+      <div
+        *ngIf="getProductsByCategory(selectedCategory).length === 0"
+        class="no-products"
+      >
+        <p>Không có sản phẩm nào trong danh mục này.</p>
+      </div>
+    </div>
+
+    <!-- Nút xem toàn bộ menu -->
+    <div class="menu-footer">
+      <button class="view-full-menu" [routerLink]="['/menu']">
+        Xem toàn bộ Menu
+      </button>
+    </div>
+
+    <!-- Hiển thị lỗi nếu có -->
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+  </div>
+
+  <div class="testimonials-container">
+    <h2 class="testimonials-title">Khách hàng nói gì?</h2>
+    <p class="testimonials-subtitle">
+      Cảm nhận từ những vị khách đã trải nghiệm không gian và hương vị tại
+      Coffee House.
+    </p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="rating">★★★★★</div>
+        <p class="quote">
+          "Không gian ấm cúng, decor hiện đại mà vẫn rất gần gũi. Ngồi làm việc
+          cả buổi cũng không thấy chán!"
+        </p>
+        <p class="author">- Minh Anh</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="rating">★★★★☆</div>
+        <p class="quote">
+          "Cà phê thơm đậm, latte vẽ hình đẹp và nhân viên cực kỳ dễ thương. Rất
+          phù hợp để hẹn hò hoặc gặp gỡ bạn bè."
+        </p>
+        <p class="author">- Hoàng Long</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="rating">★★★★★</div>
+        <p class="quote">
+          "Mình mê góc ngồi gần cửa sổ, ánh sáng tự nhiên tràn ngập. Một nơi lý
+          tưởng để thư giãn cuối tuần."
+        </p>
+        <p class="author">- Thảo Nguyễn</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="opening-hours">
+    <div class="opening-content">
+      <h4 class="sub-title"></h4>
+      <h2 class="main-title">THỜI GIAN HOẠT ĐỘNG</h2>
+      <div class="divider"></div>
+      <p class="description">
+        Coffee House là quán cà phê với những hương vị cà phê thơm ngon đặc
+        trưng kết hợp với không gian tuyệt đẹp, âm nhạc phong phú tạo nên phong
+        cách sang đẹp, lịch sự, gần gũi. Phong cách riêng biệt chỉ Coffee House
+        mới có.
+      </p>
+
+      <div class="hours-columns">
+        <div class="column">
+          <h3>Thứ 2 - Thứ 6 hàng tuần</h3>
+          <p>7 AM - 11 AM</p>
+          <p>11 AM - 10 PM</p>
+        </div>
+        <div class="column">
+          <h3>Thứ 7 - Chủ nhật hàng tuần</h3>
+          <p>6 AM - 11 AM</p>
+          <p>11 AM - 10h30 PM</p>
+        </div>
+      </div>
+
+      <div class="hotline-section">
+        <div>
+          <p class="hotline-text">
+            <i class="fas fa-phone-alt"></i> Hotline đặt hàng
+          </p>
+          <p class="hotline-number">
+            <a href="tel:19006750" style="color: inherit; text-decoration: none"
+              >1900 6750</a
+            >
+          </p>
+        </div>
+      </div>
+
+      <button [routerLink]="['/menu']" class="order-btn">ĐẶT MÓN NGAY</button>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,206 @@
+<div class="form-container">
+  <h2>Tạo đơn hàng mới</h2>
+
+  <form
+    (ngSubmit)="createOrder()"
+    #orderForm="ngForm"
+    [class.invalid]="!orderForm.valid"
+  >
+    <div class="form-group">
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="isGuest" name="isGuest" />
+        Khách vãng lai
+      </label>
+    </div>
+
+    <div *ngIf="!isGuest">
+      <div class="form-group">
+        <label for="searchCustomer">Tìm khách hàng:</label>
+        <input
+          type="text"
+          id="searchCustomer"
+          name="searchCustomerTerm"
+          [(ngModel)]="searchCustomerTerm"
+          (input)="searchCustomers()"
+          placeholder="Nhập mã hoặc tên khách hàng"
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="customerSelect">Chọn khách hàng:</label>
+        <select
+          id="customerSelect"
+          name="selectedUserId"
+          [(ngModel)]="selectedUserId"
+          #userSelect="ngModel"
+          required
+          class="form-control"
+        >
+          <option [ngValue]="null">-- Chọn khách hàng --</option>
+          <option
+            *ngFor="let customer of filteredCustomers"
+            [ngValue]="customer.userId"
+          >
+            {{ customer.userId }} - {{ customer.userName }}
+          </option>
+        </select>
+        <div class="error" *ngIf="userSelect.invalid && userSelect.touched">
+          Vui lòng chọn khách hàng.
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="isGuest">
+      <div class="form-group">
+        <label for="guestName">Họ tên khách:</label>
+        <input
+          type="text"
+          id="guestName"
+          name="customerName"
+          [(ngModel)]="customerName"
+          required
+          placeholder="Nhập tên khách"
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="guestPhone">Số điện thoại:</label>
+        <input
+          type="text"
+          id="guestPhone"
+          name="customerPhone"
+          [(ngModel)]="customerPhone"
+          required
+          pattern="[0-9]{10,11}"
+          #phone="ngModel"
+          placeholder="Nhập số điện thoại"
+          class="form-control"
+        />
+        <div class="error" *ngIf="phone.invalid && phone.touched">
+          Số điện thoại không hợp lệ.
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="form-group">
+      <label for="tableSelect">Chọn bàn (không bắt buộc):</label>
+      <select
+        id="tableSelect"
+        name="tableId"
+        [(ngModel)]="selectedTableId"
+        class="form-control"
+      >
+        <option [ngValue]="null">-- Không chọn bàn --</option>
+        <option *ngFor="let table of availableTables" [ngValue]="table.tableId">
+          {{ table.tableName }} ({{ table.status }})
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="searchProduct">Tìm sản phẩm:</label>
+      <input
+        type="text"
+        id="searchProduct"
+        name="searchTerm"
+        [(ngModel)]="searchTerm"
+        (input)="searchProducts()"
+        placeholder="Nhập tên sản phẩm"
+        autofocus
+        class="form-control"
+      />
+      <ul *ngIf="filteredProducts.length > 0" class="search-results">
+        <li *ngFor="let product of filteredProducts">
+          <button type="button" (click)="addProduct(product)">
+            {{ product.productName }} - {{ product.price | number }}₫
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div *ngIf="orderItems.length > 0" class="product-list">
+      <h4>Sản phẩm đã chọn:</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of orderItems">
+            <td>{{ item.name }}</td>
+            <td>{{ item.price | number }}₫</td>
+            <td>
+              <button type="button" (click)="decreaseQuantity(item)">-</button>
+              {{ item.quantity }}
+              <button type="button" (click)="increaseQuantity(item)">+</button>
+            </td>
+            <td>{{ item.price * item.quantity | number }}₫</td>
+            <td>
+              <button type="button" (click)="removeItem(item)">Xóa</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="orderItems.length > 0" class="form-group">
+      <h4>Tổng cộng: {{ calculateTotal() | number }}₫</h4>
+    </div>
+
+    <hr />
+
+    <div class="form-group">
+      <label for="note">Ghi chú:</label>
+      <textarea
+        id="note"
+        name="adminNote"
+        [(ngModel)]="adminNote"
+        placeholder="Nhập ghi chú..."
+        class="form-control"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="paymentMethod">Phương thức thanh toán:</label>
+      <select
+        id="paymentMethod"
+        name="paymentMethod"
+        [(ngModel)]="paymentMethod"
+        required
+        class="form-control"
+      >
+        <option value="cash">Tiền mặt</option>
+        <option value="bank">Chuyển khoản</option>
+      </select>
+    </div>
+
+    <hr />
+
+    <div class="actions">
+      <button
+        type="submit"
+        class="submit-btn"
+        [disabled]="!orderForm.valid || orderCreated"
+      >
+        Tạo đơn hàng
+      </button>
+      <button
+        type="button"
+        class="cancel-btn"
+        [disabled]="orderCreated"
+        (click)="onCancel()"
+      >
+        Hủy
+      </button>
+    </div>
+  </form>
+</div>

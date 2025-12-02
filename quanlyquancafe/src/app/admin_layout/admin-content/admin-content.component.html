@@ -1,0 +1,59 @@
+<div class="dashboard-container no-print">
+  <aside class="sidebar" [class.opened]="isOpened">
+    <nav class="nav-list">
+      <a
+        routerLink="/admin"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="hover-effect"
+      >
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Dashboard</span>
+      </a>
+      <a
+        routerLink="/admin/categories"
+        routerLinkActive="active"
+        class="hover-effect"
+      >
+        <i class="fa fa-th-large"></i>
+        <span>Danh mục</span>
+      </a>
+      <a
+        routerLink="/admin/products"
+        routerLinkActive="active"
+        class="hover-effect"
+      >
+        <i class="fa fa-drumstick-bite"></i>
+        <span>Sản phẩm</span>
+      </a>
+      <a
+        routerLink="/admin/orders"
+        routerLinkActive="active"
+        class="hover-effect"
+      >
+        <i class="fa fa-receipt"></i>
+        <span>Đơn hàng</span>
+      </a>
+      <a
+        routerLink="/admin/reservation"
+        routerLinkActive="active"
+        class="hover-effect"
+      >
+        <i class="fa fa-utensils"></i>
+        <span>Đặt bàn</span>
+      </a>
+      <a
+        routerLink="/admin/user-management"
+        routerLinkActive="active"
+        class="hover-effect"
+      >
+        <i class="fa fa-user-friends"></i>
+        <span>Người dùng</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main-content no-print" [class.shifted]="isOpened">
+    <router-outlet></router-outlet>
+  </main>
+</div>

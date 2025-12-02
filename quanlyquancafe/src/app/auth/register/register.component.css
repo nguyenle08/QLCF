@@ -1,0 +1,138 @@
+/* Container đồng nhất */
+.container {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px 30px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+}
+
+/* Tiêu đề */
+h2 {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+/* Nhãn */
+label {
+  font-weight: bold;
+}
+
+/* Input và select */
+input,
+select {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  width: 100%;
+  transition: border-color 0.3s;
+}
+
+/* Icon mắt nằm gọn trong ô input */
+.input-group {
+  position: relative;
+}
+
+.input-group input {
+  padding-right: 40px; /* chừa chỗ cho icon */
+}
+
+.input-group-text {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 2;
+}
+
+/* Nút submit */
+button[type="submit"] {
+  width: 50%;
+  margin: 15px auto 0;
+  display: block;
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #388e3c;
+}
+
+/* Thông báo lỗi */
+.invalid-feedback {
+  color: red;
+  font-size: 13px;
+}
+
+/* Lỗi toàn cục */
+.alert-danger {
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* Liên kết */
+a {
+  color: #007bff;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 0 5px;
+}
+/* Tăng khoảng cách giữa các khối nhập liệu */
+form .mb-3 {
+  margin-bottom: 16px; /* mặc định của Bootstrap là ~1rem (16px), nâng lên một chút */
+}
+
+/* Tăng khoảng cách dòng giữa label, input và feedback */
+form .form-label {
+  margin-bottom: 6px;
+}
+
+form .form-control {
+  line-height: 1.6; /* giúp input cao thoáng hơn một chút */
+}
+
+/* Khoảng cách giữa nút submit và các trường phía trên */
+button[type="submit"] {
+  margin-top: 12px;
+}
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px; /* Khoảng cách giữa label và input */
+  font-weight: bold;
+  margin-left: 5px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+/* Link dưới cùng */
+.link-inline {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+}

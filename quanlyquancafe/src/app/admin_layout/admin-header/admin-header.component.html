@@ -1,0 +1,23 @@
+<section class="header flex-header">
+  <div class="sidebar-header">
+    <button class="btn-toggle" (click)="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+    <h1 class="sidebar-title">Trang Chủ Quản Trị</h1>
+  </div>
+
+  <div class="user-info">
+    <ng-container *ngIf="isLoggedIn">
+      <div class="dropdown">
+        <button class="user-button btn btn-outline" (click)="toggleDropdown()">
+          Hi, {{ loggedInUsername }}!
+          <i class="fas fa-caret-down"></i>
+        </button>
+        <div class="dropdown-menu" [class.show]="dropdownOpen">
+          <a routerLink="/home" (click)="closeDropdown()">Trang người dùng</a>
+          <a (click)="logout()" class="logout-link">Đăng xuất</a>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</section>

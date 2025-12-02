@@ -1,0 +1,279 @@
+/* Container header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: linear-gradient(90deg, #6f4e37 0%, #d2b48c 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Logo */
+.logo a {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+}
+
+.logo a:hover {
+  color: #ffdd99;
+}
+
+.logo .est {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #f2e4c9;
+  margin-left: 6px;
+  font-style: italic;
+}
+
+/* Navigation menu */
+.nav {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-link {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1.1rem;
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+/* Underline effect on hover */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: -5px;
+  left: 0;
+  background-color: #ffcc33;
+  transition: width 0.3s ease;
+  border-radius: 3px;
+}
+
+.nav-link:hover::after,
+.nav-link.active,
+.nav-link.router-link-active {
+  color: #ffcc33;
+  font-weight: 700;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after,
+.nav-link.router-link-active::after {
+  width: 100%;
+}
+
+/* Actions (login, cart, etc.) */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Welcome message */
+.welcome-msg {
+  font-weight: 500;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4b2e2e; /* tone cafe */
+}
+.welcome-msg i {
+  font-size: 18px;
+}
+
+/* Logout button */
+.btn-logout {
+  background: transparent;
+  border: 2px solid #ffcc33;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+  background: #ffcc33;
+  color: #6f4e37;
+}
+
+/* Cart icon */
+.cart-icon-wrapper {
+  position: relative;
+  cursor: pointer;
+  color: #fff;
+  font-size: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.cart-icon-wrapper:hover {
+  color: #ffcc33;
+}
+
+/* Badge for cart count */
+/* Badge for cart count - updated */
+.badge {
+  position: absolute;
+  top: -15px; /* đẩy sát hơn lên trên */
+  right: -12px; /* đẩy sát hơn sang phải */
+  background-color: #ff4444;
+  color: white;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 3px 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(255, 68, 68, 0.7);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+}
+
+/* Cart overlay and panel */
+.cart-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1100;
+  display: flex;
+  justify-content: flex-end; /* ⚠ panel về bên phải */
+}
+
+.cart-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+.cart-panel {
+  width: 380px;
+  max-width: 100%;
+  height: 100vh;
+  background-color: #fff;
+  z-index: 1200;
+  box-shadow: -4px 0 15px rgba(0, 0, 0, 0.2);
+  animation: slideInRight 0.3s ease forwards;
+  overflow-y: auto;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Mobile friendly */
+@media (max-width: 500px) {
+  .cart-panel {
+    width: 100vw;
+  }
+}
+
+/* Dropdown container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+.btn-login {
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+  color: #ffcc33;
+  border-color: #ffcc33;
+  background-color: rgba(255, 204, 51, 0.1);
+}
+
+/* User button style */
+.user-button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s ease;
+}
+
+.user-button:hover {
+  color: #ffcc33;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 120%; /* khoảng cách dưới button */
+  background-color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  z-index: 1500;
+  min-width: 200px;
+}
+
+/* Hiển thị menu khi mở */
+.dropdown-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Dropdown menu item */
+.dropdown-menu a {
+  display: block;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: #4b2e2e;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+  background-color: #ffe8cc;
+  color: #6f4e37;
+}

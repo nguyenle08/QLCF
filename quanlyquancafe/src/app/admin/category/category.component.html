@@ -1,0 +1,169 @@
+<div class="body">
+  <h2 *ngIf="!showForm">Danh sách tất cả danh mục</h2>
+
+  <div class="category-toolbar">
+    <div class="left-group" *ngIf="!showForm">
+      <input
+        type="text"
+        placeholder="Tìm kiếm danh mục..."
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()"
+      />
+    </div>
+    <div class="create-category-container">
+      <button *ngIf="!showForm" (click)="showForm = true; resetForm()">
+        <i class="fas fa-plus-circle"></i> Thêm danh mục
+      </button>
+      <button *ngIf="showForm" (click)="showForm = false; resetForm()">
+        <i class="fas fa-arrow-left"></i> Quay lại danh sách
+      </button>
+    </div>
+  </div>
+
+  <div class="category-form-container" *ngIf="showForm">
+    <h3>
+      <i class="fas fa-folder"></i>
+      {{
+        category.categoryId === 0 ? "Thêm danh mục mới" : "Chỉnh sửa danh mục"
+      }}
+    </h3>
+
+    <form class="category-form" (ngSubmit)="onSubmit()" #categoryForm="ngForm">
+      <div class="form-group">
+        <label><i class="fas fa-tag"></i> Tên danh mục *</label>
+        <input
+          type="text"
+          [(ngModel)]="category.categoryName"
+          name="categoryName"
+          placeholder="Nhập tên danh mục"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-align-left"></i> Mô tả</label>
+        <textarea
+          [(ngModel)]="category.description"
+          name="description"
+          placeholder="Nhập mô tả danh mục"
+          rows="4"
+        ></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-save"></i>
+          {{ category.categoryId === 0 ? "Thêm danh mục" : "Cập nhật" }}
+        </button>
+        <button type="button" class="btn-secondary" (click)="resetForm()">
+          <i class="fas fa-undo"></i> Reset
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="category-list" *ngIf="!showForm">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tên danh mục</th>
+          <th>Mô tả</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="
+            let category of filteredCategories
+              | paginate : { itemsPerPage: 10, currentPage: page }
+          "
+        >
+          <td>
+            <span class="category-id">#{{ category.categoryId }}</span>
+          </td>
+          <td>
+            <strong class="category-name">{{ category.categoryName }}</strong>
+          </td>
+          <td>
+            <span class="category-description">
+              {{ category.description || "Không có mô tả" }}
+            </span>
+          </td>
+          <td>
+            <button class="btn-view" (click)="viewCategory(category)">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="btn-edit" (click)="editCategory(category)">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button
+              class="btn-delete"
+              (click)="deleteCategory(category.categoryId)"
+            >
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="filteredCategories.length === 0" class="empty-state">
+      <i class="fas fa-folder-open"></i>
+      <h3>Không có danh mục nào</h3>
+      <p *ngIf="searchTerm">
+        Không tìm thấy danh mục với từ khóa "{{ searchTerm }}"
+      </p>
+      <p *ngIf="!searchTerm">Chưa có danh mục nào được tạo</p>
+      <button (click)="showForm = true; resetForm()" *ngIf="!searchTerm">
+        <i class="fas fa-plus"></i> Thêm danh mục đầu tiên
+      </button>
+    </div>
+  </div>
+
+  <pagination-controls
+    *ngIf="!showForm && filteredCategories.length > 10"
+    (pageChange)="page = $event"
+  ></pagination-controls>
+
+  <div *ngIf="selectedCategory" class="detail-popup">
+    <div class="popup-content">
+      <h3>
+        <i class="fas fa-folder"></i> Chi tiết danh mục:
+        <span>{{ selectedCategory.categoryName }}</span>
+      </h3>
+
+      <div class="category-detail-content">
+        <div class="detail-section">
+          <h4><i class="fas fa-info-circle"></i> Thông tin cơ bản</h4>
+          <div class="detail-item">
+            <span class="label"><i class="fas fa-hashtag"></i> ID:</span>
+            <span class="value">#{{ selectedCategory.categoryId }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label"><i class="fas fa-tag"></i> Tên danh mục:</span>
+            <span class="value">{{ selectedCategory.categoryName }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label"><i class="fas fa-align-left"></i> Mô tả:</span>
+            <span class="value">{{
+              selectedCategory.description || "Không có mô tả"
+            }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button
+          class="btn-edit"
+          (click)="editCategory(selectedCategory); closeDetail()"
+        >
+          <i class="fas fa-edit"></i> Chỉnh sửa
+        </button>
+        <button class="btn-close" (click)="closeDetail()">
+          <i class="fas fa-times-circle"></i> Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

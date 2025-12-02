@@ -1,0 +1,123 @@
+/* Popup chi tiết */
+.detail-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 30%;
+  transform: translate(-50%, -50%);
+  background-color: #fefefe;
+  padding: 24px 32px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  z-index: 2000;
+  font-family: Arial, sans-serif;
+  min-width: 320px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+  color: #f4e9e9;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.detail-popup::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.detail-popup h3 {
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+  color: #333;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+i {
+  padding-right: 5px;
+}
+/* Thông tin đơn hàng */
+.order-info {
+  text-align: center;
+  margin: 16px 0;
+}
+
+.order-info p {
+  margin: 10px 0;
+  font-size: 15px;
+  color: #444;
+  text-align: left;
+}
+
+/* Danh sách món ăn */
+.order-items {
+  margin: 16px 0;
+}
+
+.order-items h4 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #333;
+  text-align: left;
+}
+
+.order-items table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background-color: #fff; /* nền trắng rõ ràng */
+  color: #333; /* màu chữ đậm hơn */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* nhẹ nhàng */
+}
+
+.order-items th,
+.order-items td {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+
+.order-items thead {
+  background-color: #e3f2fd; /* nền xanh nhạt để nổi bật */
+  font-weight: bold;
+  color: #0d47a1;
+}
+.order-items tbody tr:nth-child(even) {
+  background-color: #f9f9f9; /* xen kẽ dòng để dễ nhìn */
+}
+/* Tổng tiền */
+.order-total {
+  text-align: right;
+  font-size: 15px;
+  font-weight: bold;
+  color: #444;
+  margin-top: 16px;
+}
+
+/* Thanh hành động */
+.action-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.action-bar button,
+.btn-close {
+  padding: 8px 16px;
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.btn-close:hover {
+  background-color: #1e88e5;
+}

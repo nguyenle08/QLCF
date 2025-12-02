@@ -1,0 +1,363 @@
+.body {
+  max-width: 1200px;
+  margin: 30px auto;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+  background-color: #fff;
+  padding: 20px 30px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.body h2 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Toolbar */
+.order-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.order-toolbar .left-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  flex: 1;
+}
+
+.order-toolbar input[type="text"],
+.order-toolbar select {
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  transition: border-color 0.3s ease;
+  min-width: 180px;
+}
+
+.order-toolbar input[type="text"]:focus,
+.order-toolbar select:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 6px rgba(74, 144, 226, 0.4);
+}
+
+.create-order-container button {
+  background: #28a745;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.create-order-container button:hover {
+  background-color: #357abd;
+}
+
+.create-order-container button i {
+  font-size: 1.2rem;
+}
+
+/* Order list table */
+.order-list table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.order-list thead {
+  background-color: #f8f9fa;
+  color: white;
+}
+
+.order-list th,
+.order-list td {
+  color: #555;
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.order-list tbody tr:hover {
+  background-color: #f4f9ff;
+  cursor: pointer;
+}
+
+.order-list tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Select status inside table */
+.order-list select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1.3px solid #ccc;
+  transition: border-color 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.order-list select:hover {
+  border-color: #4a90e2;
+}
+
+.action-buttons button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin: 0 6px;
+  font-size: 1.1rem;
+  transition: color 0.25s ease;
+}
+
+.action-buttons button:disabled {
+  cursor: not-allowed;
+}
+
+.text-view {
+  color: #007bff;
+}
+
+.text-print {
+  color: #28a745;
+}
+
+.action-buttons button i:hover {
+  opacity: 0.8;
+}
+/* Ví dụ: styles.css hoặc component.css */
+select.status-pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+select.status-processing {
+  background-color: #cce5ff;
+  color: #004085;
+}
+
+select.status-completed {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+select.status-cancelled {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Pagination */
+pagination-controls {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Detail popup modal 
+.detail-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  min-width: 320px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 30px 25px 25px 25px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+  transform: translate(-50%, -50%);
+  z-index: 1050;
+  animation: fadeInModal 0.3s ease;
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -45%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.detail-popup h3 {
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+  color: #2a3f54;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.detail-popup .order-info p {
+  margin: 10px 0;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #3a3a3a;
+}
+
+.detail-popup .order-info i {
+  color: #4a90e2;
+  min-width: 20px;
+  font-size: 1.15rem;
+}
+
+.detail-popup .order-items {
+  margin-top: 20px;
+}
+
+.detail-popup .order-items h4 {
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #2a3f54;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-popup .order-items table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.detail-popup .order-items th,
+.detail-popup .order-items td {
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  text-align: center;
+}
+
+.detail-popup .order-total {
+  margin-top: 15px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #2a3f54;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-popup .order-total i {
+  color: #4a90e2;
+  font-size: 1.3rem;
+}
+*/
+.action-bar {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.action-bar .btn-close {
+  background-color: #e74c3c;
+  border: none;
+  padding: 8px 18px;
+  font-size: 1rem;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.action-bar .btn-close:hover {
+  background-color: #c0392b;
+}
+
+/* Invoice print area */
+#invoice {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .order-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .order-toolbar .left-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .create-order-container {
+    width: 100%;
+    text-align: right;
+  }
+  .order-list table,
+  .detail-popup .order-items table {
+    font-size: 0.85rem;
+  }
+}
+
+/* Phần in hóa đơn */
+#invoice {
+  display: none;
+}
+
+@media print {
+  body * {
+    display: none !important;
+  }
+
+  #invoice,
+  #invoice * {
+    visibility: visible !important;
+  }
+  #invoice {
+    display: block !important;
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 58mm;
+    padding: 10px;
+    font-size: 11px;
+    background: white;
+    z-index: 9999 !important;
+    display: block !important;
+  }
+  /* Ẩn các phần giao diện khác */
+  .app-container,
+  .main-content,
+  .admin-layout,
+  .content-wrapper,
+  .sidebar,
+  .navbar,
+  app-header,
+  app-sidebar,
+  .order-list,
+  .order-toolbar,
+  .create-order-container,
+  pagination-controls,
+  router-outlet,
+  button,
+  h2 {
+    display: none !important;
+  }
+  ::ng-deep .ngx-pagination {
+    justify-content: flex-end;
+  }
+}

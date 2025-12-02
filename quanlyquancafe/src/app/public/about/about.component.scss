@@ -1,0 +1,79 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  //font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #4b2e2e; /* tone nâu cà phê */
+  line-height: 1.6;
+}
+
+h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #6f4e37; /* tone cafe đậm */
+  margin-bottom: 1.5rem;
+  text-align: center;
+  letter-spacing: 1.2px;
+}
+
+h2 {
+  color: #6f4e37;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+}
+
+h4 {
+  color: #8b6b4a;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.bg-light {
+  background-color: #f8f5f0;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(111, 78, 55, 0.2);
+}
+
+.text-center {
+  text-align: center;
+  padding: 12px;
+}
+
+.btn-primary {
+  background-color: #6f4e37;
+  border: none;
+  padding: 10px 24px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background-color: #d2b48c;
+  color: #6f4e37;
+  text-decoration: none;
+}
+
+/* Padding chung cho phần container */
+.py-4 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.mt-5 {
+  margin-top: 3rem;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}

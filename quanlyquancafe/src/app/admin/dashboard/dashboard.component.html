@@ -1,0 +1,37 @@
+<section class="live-stats">
+  <div class="card highlight-card">
+    <h3>Tổng đơn hàng</h3>
+    <p class="number">{{ totalOrders }}</p>
+  </div>
+  <div class="card highlight-card">
+    <h3>Tổng doanh thu</h3>
+    <p class="number">{{ totalRevenue | currency : "VND" }}</p>
+  </div>
+</section>
+
+<section class="top-products">
+  <h3>Top sản phẩm bán chạy</h3>
+  <ul>
+    <li *ngFor="let product of topProducts" class="top-product-item">
+      <i class="fa fa-crown" style="color: gold"></i>
+      <span>{{ product.productName }}</span>
+      <span class="sold-count">{{ product.totalSold }} sản phẩm</span>
+    </li>
+  </ul>
+</section>
+
+<div class="chart-container mt-4">
+  <h4>Doanh thu theo tháng</h4>
+  <div class="bar-chart">
+    <div
+      class="bar"
+      *ngFor="let revenue of monthlyRevenueData; let i = index"
+      [style.height.%]="getBarHeight(revenue)"
+    >
+      <span class="revenue-label">
+        {{ revenue | currency : "VND" : "symbol" : "1.0-0" }}
+      </span>
+      <span class="label">{{ monthlyRevenueLabels[i] }}</span>
+    </div>
+  </div>
+</div>

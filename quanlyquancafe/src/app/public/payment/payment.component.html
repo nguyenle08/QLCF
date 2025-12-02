@@ -1,0 +1,181 @@
+<div class="checkout-wrapper">
+  <h2 class="title">Thanh toán</h2>
+
+  <div
+    *ngIf="cartItems.length > 0 && !orderSubmitted"
+    class="checkout-container"
+  >
+    <form class="checkout-form" (ngSubmit)="submitOrder()">
+      <div class="left-column">
+        <div class="order-summary">
+          <h3>Đơn hàng ({{ cartItems.length }} sản phẩm)</h3>
+
+          <div class="product-list">
+            <div class="product-item" *ngFor="let item of cartItems">
+              <div class="product-name">{{ item.product.productName }}</div>
+              <div class="product-qty">x{{ item.quantity }}</div>
+              <div class="product-total">
+                {{ item.product.price * item.quantity | currency : "VND" }}
+              </div>
+            </div>
+          </div>
+
+          <div class="summary">
+            <p>
+              <strong>Tổng cộng:</strong>
+              {{ total | currency : "VND" }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-column">
+        <div class="customer-info">
+          <h3><i class="fa fa-user"></i> Thông tin khách hàng</h3>
+
+          <div class="form-group">
+            <label for="name">Họ tên</label>
+            <input
+              type="text"
+              id="name"
+              [(ngModel)]="name"
+              name="name"
+              required
+              [disabled]="orderSubmitted"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Số điện thoại</label>
+            <input
+              type="text"
+              id="phone"
+              [(ngModel)]="phone"
+              name="phone"
+              [disabled]="orderSubmitted"
+            />
+          </div>
+          <div class="form-group">
+            <label for="tableSelect">Chọn bàn (không bắt buộc)</label>
+            <select
+              id="tableSelect"
+              class="form-control"
+              [(ngModel)]="selectedTableId"
+              name="table"
+            >
+              <option [ngValue]="null">-- Chưa chọn bàn --</option>
+
+              <option *ngIf="reservedTable" [ngValue]="reservedTable.tableId">
+                {{ getReservedTableName() }} (Đã đặt trước)
+              </option>
+
+              <ng-container *ngFor="let table of tables">
+                <option
+                  *ngIf="
+                    !reservedTable || table.tableId !== reservedTable.tableId
+                  "
+                  [ngValue]="table.tableId"
+                  [disabled]="table.status !== 'available'"
+                >
+                  {{ table.tableName }} ({{ table.capacity }} người)
+                  <span *ngIf="table.status !== 'available'">
+                    - {{ table.status }}</span
+                  >
+                </option>
+              </ng-container>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="note">Ghi chú đơn hàng</label>
+            <textarea
+              id="note"
+              [(ngModel)]="note"
+              name="note"
+              rows="3"
+              placeholder="Ít đá, ngọt vừa,..."
+              [disabled]="orderSubmitted"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="payment-method">
+          <h3><i class="fa fa-credit-card"></i> Hình thức thanh toán</h3>
+
+          <div class="payment-option">
+            <input
+              type="radio"
+              id="cash"
+              name="paymentMethod"
+              value="cash"
+              [(ngModel)]="paymentMethod"
+              [disabled]="orderSubmitted"
+            />
+            <label for="cash">Thanh toán trực tiếp (COD)</label>
+          </div>
+
+          <div class="payment-option">
+            <input
+              type="radio"
+              id="transfer"
+              name="paymentMethod"
+              value="bank"
+              [(ngModel)]="paymentMethod"
+              [disabled]="orderSubmitted"
+            />
+            <label for="transfer">Chuyển khoản ngân hàng</label>
+            <p class="note">
+              Vui lòng quét mã QR để chuyển khoản sau khi đặt hàng.
+            </p>
+          </div>
+
+          <div class="actions">
+            <button
+              type="submit"
+              class="submit-btn"
+              [disabled]="isSubmitting || orderSubmitted"
+            >
+              {{ isSubmitting ? "Đang xử lý..." : "ĐẶT HÀNG" }}
+            </button>
+          </div>
+
+          <a routerLink="/home" class="back-link" *ngIf="!orderSubmitted">
+            <i class="fas fa-arrow-left"></i> Quay về trang chủ</a
+          >
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="orderSubmitted" class="checkout-success-box">
+    <h2 class="success-title">Đặt hàng thành công!</h2>
+    <p class="order-id">
+      Mã đơn hàng của bạn: <strong>{{ orderId }}</strong>
+    </p>
+
+    <div *ngIf="paymentMethod === 'bank'" class="bank-info">
+      <img [src]="qrCodeUrl" alt="QR Code chuyển khoản" class="qr-image" />
+
+      <div class="transfer-details">
+        <p>
+          <strong>Số tiền:</strong>
+          {{ finalTotal | currency : "VND" : "symbol-narrow" }}
+        </p>
+        <p>
+          <strong>Nội dung chuyển khoản:</strong> TT {{ orderId }} - {{ name }}
+        </p>
+        <p class="note">
+          Vui lòng chuyển khoản đúng nội dung và chờ xác nhận từ nhân viên.
+        </p>
+      </div>
+    </div>
+
+    <div *ngIf="paymentMethod === 'cash'" class="cash-info">
+      <p>Bạn sẽ thanh toán khi nhận hàng. Cảm ơn bạn đã mua sắm!</p>
+    </div>
+
+    <button class="btn-view" [routerLink]="['/user-order']">
+      Xem đơn hàng
+    </button>
+  </div>
+</div>

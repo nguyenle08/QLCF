@@ -1,0 +1,49 @@
+<div class="product-detail-container" *ngIf="product">
+  <div class="product-detail-card">
+    <div class="image-container">
+      <img
+        *ngIf="product.imageUrl"
+        [src]="'https://localhost:7132/images/' + product.imageUrl"
+        [alt]="product.productName"
+        class="product-image"
+      />
+    </div>
+
+    <div class="info-container">
+      <h2>{{ product.productName }}</h2>
+
+      <div class="price">
+        <p class="price-detail">{{ product.price | number }}đ</p>
+      </div>
+
+      <div class="descip">
+        <p class="description" *ngIf="product.description">
+          {{ product.description }}
+        </p>
+      </div>
+
+      <div class="quantity">
+        <label>Số lượng:</label>
+        <button (click)="decreaseQty()">-</button>
+        <input type="number" [(ngModel)]="quantity" min="1" />
+        <button (click)="increaseQty()">+</button>
+      </div>
+
+      <div class="action-buttons">
+        <button class="add-cart" (click)="addToCart(product)">
+          Thêm vào giỏ hàng
+        </button>
+        <button class="buy-button" (click)="goToPayment()">Mua ngay</button>
+      </div>
+      <p class="category" *ngIf="product.category">
+        <strong>Loại:</strong> {{ product.category.categoryName }}
+      </p>
+
+      <p *ngIf="loading">Đang tải dữ liệu...</p>
+    </div>
+  </div>
+</div>
+
+<div class="error-message" *ngIf="errorMessage">
+  {{ errorMessage }}
+</div>

@@ -1,0 +1,48 @@
+<div class="orders-container">
+  <h2 class="orders-title">Danh sách đơn hàng của bạn</h2>
+
+  <table class="order-summary-table">
+    <thead>
+      <tr>
+        <th>Mã đơn hàng</th>
+        <th>Ngày đặt</th>
+        <th>Tổng tiền</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of orders" (click)="openOrderDetail(order)">
+        <td>{{ order.orderId }}</td>
+        <td>{{ order.orderDate | date : "dd/MM/yyyy HH:mm" }}</td>
+        <td>
+          {{ getTotalAmount(order) | currency : "VND" : "symbol" : "1.0-0" }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="order-dialog-overlay" *ngIf="showOrderDialog">
+    <div class="order-dialog">
+      <h3>Chi tiết đơn hàng: {{ selectedOrder?.orderId }}</h3>
+      <button class="close-btn" (click)="closeOrderDetail()">×</button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Sản phẩm</th>
+            <th>Đơn giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let detail of selectedOrder?.orderDetails">
+            <td>{{ getProductName(detail.productId) }}</td>
+            <td>{{ detail.price | currency : "VND" }}</td>
+            <td>{{ detail.quantity }}</td>
+            <td>{{ detail.price * detail.quantity | currency : "VND" }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
